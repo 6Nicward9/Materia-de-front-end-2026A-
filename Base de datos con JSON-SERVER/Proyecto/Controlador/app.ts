@@ -7,54 +7,82 @@ interface Usuario {
 }
 
 const lista = document.getElementById("lista") as HTMLUListElement;
-const form = document.getElementById("form") as HTMLFormElement;
 
+// Formularios
+const formCrear = document.getElementById("formCrear") as HTMLFormElement;
+const formActualizar = document.getElementById("formActualizar") as HTMLFormElement;
+const formEliminar = document.getElementById("formEliminar") as HTMLFormElement;
+
+// ================= GET =================
 function cargarUsuarios(): void {
   fetch(url)
     .then(res => res.json())
     .then((data: Usuario[]) => {
       lista.innerHTML = "";
 
-      data.forEach((user: Usuario) => {
+      data.forEach(user => {
         const li = document.createElement("li");
-        li.textContent = `${user.nombre} - ${user.edad}`;
-
-        const btn = document.createElement("button");
-        btn.textContent = "X";
-        btn.onclick = () => eliminar(user.id!);
-
-        li.appendChild(btn);
+        li.textContent = `ID:${user.id} | ${user.nombre} - ${user.edad}`;
         lista.appendChild(li);
       });
     });
 }
 
-form.addEventListener("submit", (e: Event) => {
+// ================= POST =================
+formCrear.addEventListener("submit", (e: Event) => {
   e.preventDefault();
 
-  const nombreInput = document.getElementById("nombre") as HTMLInputElement;
-  const edadInput = document.getElementById("edad") as HTMLInputElement;
+  const nombre = (document.getElementById("nombre") as HTMLInputElement).value;
+  const edad = parseInt((document.getElementById("edad") as HTMLInputElement).value);
 
-  const nuevoUsuario: Usuario = {
-    nombre: nombreInput.value,
-    edad: parseInt(edadInput.value)
-  };
+  const nuevo: Usuario = { nombre, edad };
 
   fetch(url, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(nuevoUsuario)
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(nuevo)
   })
-  .then(() => cargarUsuarios());
+  .then(() => {
+    formCrear.reset();
+    cargarUsuarios();
+  });
 });
 
-function eliminar(id: number): void {
+// ================= PUT =================
+formActualizar.addEventListener("submit", (e: Event) => {
+  e.preventDefault();
+
+  const id = parseInt((document.getElementById("idActualizar") as HTMLInputElement).value);
+  const nombre = (document.getElementById("nombreActualizar") as HTMLInputElement).value;
+  const edad = parseInt((document.getElementById("edadActualizar") as HTMLInputElement).value);
+
+  const actualizado: Usuario = { nombre, edad };
+
+  fetch(`${url}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(actualizado)
+  })
+  .then(() => {
+    formActualizar.reset();
+    cargarUsuarios();
+  });
+});
+
+// ================= DELETE =================
+formEliminar.addEventListener("submit", (e: Event) => {
+  e.preventDefault();
+
+  const id = parseInt((document.getElementById("idEliminar") as HTMLInputElement).value);
+
   fetch(`${url}/${id}`, {
     method: "DELETE"
   })
-  .then(() => cargarUsuarios());
-}
+  .then(() => {
+    formEliminar.reset();
+    cargarUsuarios();
+  });
+});
 
+// Inicial
 cargarUsuarios();

@@ -2,20 +2,40 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>CRUD con json-server</title>
+  <title>CRUD TypeScript</title>
 </head>
 <body>
 
 <h1>Usuarios</h1>
 
-<form id="form">
+<!-- CREAR -->
+<h3>Agregar usuario</h3>
+<form id="formCrear">
   <input type="text" id="nombre" placeholder="Nombre" required>
   <input type="number" id="edad" placeholder="Edad" required>
   <button type="submit">Agregar</button>
 </form>
 
+<!-- ACTUALIZAR -->
+<h3>Actualizar usuario</h3>
+<form id="formActualizar">
+  <input type="number" id="idActualizar" placeholder="ID" required>
+  <input type="text" id="nombreActualizar" placeholder="Nuevo nombre" required>
+  <input type="number" id="edadActualizar" placeholder="Nueva edad" required>
+  <button type="submit">Actualizar</button>
+</form>
+
+<!-- ELIMINAR -->
+<h3>Eliminar usuario</h3>
+<form id="formEliminar">
+  <input type="number" id="idEliminar" placeholder="ID" required>
+  <button type="submit">Eliminar</button>
+</form>
+
+<h3>Lista de usuarios</h3>
 <ul id="lista"></ul>
 
-<script src="/Proyecto/Controlador/app.ts"></script>
+<script src="../Controlador/app.js"></script>
+
 </body>
 </html>
