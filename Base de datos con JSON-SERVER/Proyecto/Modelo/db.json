@@ -1,0 +1,20 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre": "Juan",
+      "edad": 25
+    },
+    {
+      "id": "2",
+      "nombre": "Ana",
+      "edad": 30
+    },
+    {
+      "nombre": "Carlos",
+      "edad": 28,
+      "id": "k3qPLiNIvP4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
