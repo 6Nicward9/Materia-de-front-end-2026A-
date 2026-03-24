@@ -1,0 +1,20 @@
+{
+  "name": "materia-de-front-end-2026a-",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/6Nicward9/Materia-de-front-end-2026A-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/6Nicward9/Materia-de-front-end-2026A-/issues"
+  },
+  "homepage": "https://github.com/6Nicward9/Materia-de-front-end-2026A-#readme",
+  "description": ""
+}

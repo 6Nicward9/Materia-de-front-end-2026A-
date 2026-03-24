@@ -2,45 +2,68 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const url = "http://localhost:3000/usuarios";
 const lista = document.getElementById("lista");
-const form = document.getElementById("form");
+// Formularios
+const formCrear = document.getElementById("formCrear");
+const formActualizar = document.getElementById("formActualizar");
+const formEliminar = document.getElementById("formEliminar");
+// ================= GET =================
 function cargarUsuarios() {
     fetch(url)
         .then(res => res.json())
         .then((data) => {
         lista.innerHTML = "";
-        data.forEach((user) => {
+        data.forEach(user => {
             const li = document.createElement("li");
-            li.textContent = `${user.nombre} - ${user.edad}`;
-            const btn = document.createElement("button");
-            btn.textContent = "X";
-            btn.onclick = () => eliminar(user.id);
-            li.appendChild(btn);
+            li.textContent = `ID:${user.id} | ${user.nombre} - ${user.edad}`;
             lista.appendChild(li);
         });
     });
 }
-form.addEventListener("submit", (e) => {
+// ================= POST =================
+formCrear.addEventListener("submit", (e) => {
     e.preventDefault();
-    const nombreInput = document.getElementById("nombre");
-    const edadInput = document.getElementById("edad");
-    const nuevoUsuario = {
-        nombre: nombreInput.value,
-        edad: parseInt(edadInput.value)
-    };
+    const nombre = document.getElementById("nombre").value;
+    const edad = parseInt(document.getElementById("edad").value);
+    const nuevo = { nombre, edad };
     fetch(url, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(nuevoUsuario)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nuevo)
     })
-        .then(() => cargarUsuarios());
+        .then(() => {
+        formCrear.reset();
+        cargarUsuarios();
+    });
 });
-function eliminar(id) {
+// ================= PUT =================
+formActualizar.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = parseInt(document.getElementById("idActualizar").value);
+    const nombre = document.getElementById("nombreActualizar").value;
+    const edad = parseInt(document.getElementById("edadActualizar").value);
+    const actualizado = { nombre, edad };
+    fetch(`${url}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(actualizado)
+    })
+        .then(() => {
+        formActualizar.reset();
+        cargarUsuarios();
+    });
+});
+// ================= DELETE =================
+formEliminar.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = parseInt(document.getElementById("idEliminar").value);
     fetch(`${url}/${id}`, {
         method: "DELETE"
     })
-        .then(() => cargarUsuarios());
-}
+        .then(() => {
+        formEliminar.reset();
+        cargarUsuarios();
+    });
+});
+// Inicial
 cargarUsuarios();
 //# sourceMappingURL=app.js.map
