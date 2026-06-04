@@ -1,0 +1,18 @@
+public class baseComponent
+{
+    public int id = 1;
+    public String author = "";
+    public String subject = "Tema";
+    
+
+	public protected constructor(int id, String subject)
+	{
+        this.id=id;
+        this.author=author;
+        this.subject=subject;
+	}
+
+	public void setId(int nuevo){
+	if (nuevo > 0) {this.id = nuevo;}
+	}
+}
